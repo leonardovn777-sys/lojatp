@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trio Play | Baixar o aplicativo para TV Box e Android</title>
+<meta name="description" content="Baixe o aplicativo oficial Trio Play para TV Box, Android TV e celular Android. Instalação em poucos minutos.">
+<meta name="theme-color" content="#0b0612">
+<link rel="icon" href="icon.png">
+<style>
+/* Feito para TV Box antiga (Android 5+): sem variaveis CSS, sem grid, flexbox com prefixo, fontes locais. */
+@font-face { font-family: 'Mont'; src: url('montserrat-500.woff') format('woff'); font-weight: 500; }
+@font-face { font-family: 'Mont'; src: url('montserrat-700.woff') format('woff'); font-weight: 700; }
+@font-face { font-family: 'Mont'; src: url('montserrat-800.woff') format('woff'); font-weight: 800; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+/* TV (tela deitada): tudo escala pela altura, entao fica igual em 540p, 720p, 1080p ou 4K */
+@media (min-aspect-ratio: 4/3) and (min-width: 701px) { html { font-size: 2.2vh; } }
+@media (max-width: 700px) { html { font-size: 15px; } }
+
+body {
+  font-family: 'Mont', Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #08040e;
+  background-image:
+    radial-gradient(ellipse 60% 70% at 78% 40%, rgba(150, 40, 255, 0.28), rgba(150, 40, 255, 0) 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(110, 20, 200, 0.25), rgba(110, 20, 200, 0) 70%),
+    linear-gradient(180deg, #0d0617 0%, #08040e 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.flex { display: -webkit-box; display: -webkit-flex; display: flex; }
+.center-y { -webkit-box-align: center; -webkit-align-items: center; align-items: center; }
+.between { -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between; }
+
+.page { width: 90%; max-width: 74rem; margin: 0 auto; padding: 2rem 0 2rem; }
+
+/* Topo */
+.bar { padding-bottom: 1.2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.brand img { width: 2.6rem; height: 2.6rem; border-radius: 0.7rem; margin-right: 0.8rem; }
+.brand span { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.02rem; }
+.brand span b { color: #b65cff; font-weight: 800; }
+.support { font-size: 0.95rem; color: #bda8dc; }
+.support b { color: #ffffff; font-weight: 700; }
+.dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #3ddc84; margin-right: 0.5rem; }
+
+/* Destaque */
+.hero { margin-top: 1.6rem; }
+.hero-text { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; padding-right: 3rem; }
+.pill {
+  display: inline-block;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12rem;
+  color: #d8b6ff;
+  border: 1px solid rgba(182, 92, 255, 0.5);
+  background: rgba(150, 40, 255, 0.12);
+  padding: 0.45rem 0.9rem; border-radius: 2rem;
+}
+h1 { font-size: 3rem; font-weight: 800; line-height: 1.08; margin-top: 1rem; letter-spacing: -0.04rem; }
+h1 em {
+  font-style: normal; color: #b65cff;
+  background: -webkit-linear-gradient(0deg, #9b3dff, #e07bff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.lead { font-size: 1.15rem; color: #c9b8e2; line-height: 1.5; margin-top: 1rem; max-width: 34rem; }
+
+.actions { margin-top: 1.8rem; }
+.btn {
+  display: -webkit-inline-box; display: -webkit-inline-flex; display: inline-flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  text-decoration: none; color: #ffffff;
+  border-radius: 1rem;
+  outline: none;
+  border: 0.2rem solid transparent;
+  -webkit-transition: -webkit-transform 0.15s, box-shadow 0.15s; transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-main {
+  background: #8a2bf2;
+  background-image: linear-gradient(135deg, #7b1ff0 0%, #a63cff 55%, #c456ff 100%);
+  padding: 1rem 2rem 1rem 1.4rem;
+  box-shadow: 0 0.8rem 2.4rem rgba(140, 40, 255, 0.45);
+}
+.btn-main svg { width: 2.4rem; height: 2.4rem; margin-right: 1rem; }
+.btn-main .t1 { display: block; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.04rem; }
+.btn-main .t2 { display: block; font-size: 0.85rem; color: #f0e2ff; margin-top: 0.15rem; }
+.btn:focus, .btn:hover {
+  border-color: #ffffff;
+  -webkit-transform: scale(1.04); transform: scale(1.04);
+  box-shadow: 0 0 0 0.35rem rgba(255, 255, 255, 0.18), 0 0.8rem 2.8rem rgba(170, 70, 255, 0.75);
+}
+.code-box {
+  display: inline-block; vertical-align: top;
+  margin-left: 1.2rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 1rem;
+  border: 1px dashed rgba(182, 92, 255, 0.55);
+  background: rgba(255, 255, 255, 0.03);
+}
+.code-box .k { font-size: 0.75rem; color: #a995c6; letter-spacing: 0.08rem; font-weight: 700; }
+.code-box .v { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.25rem; margin-top: 0.1rem; }
+
+.devices { margin-top: 1.6rem; }
+.device {
+  font-size: 0.95rem; color: #d9cbee;
+  margin-right: 1.6rem;
+}
+.device svg { width: 1.5rem; height: 1.5rem; margin-right: 0.5rem; }
+
+/* Arte do logo */
+.hero-art { width: 22rem; -webkit-flex-shrink: 0; flex-shrink: 0; position: relative; text-align: center; }
+.ring {
+  width: 20rem; height: 20rem; margin: 0 auto;
+  border-radius: 50%;
+  padding: 0.9rem;
+  background: rgba(182, 92, 255, 0.08);
+  border: 1px solid rgba(182, 92, 255, 0.35);
+  box-shadow: 0 0 5rem rgba(150, 40, 255, 0.45), inset 0 0 3rem rgba(150, 40, 255, 0.25);
+}
+.ring { overflow: hidden; }
+.ring-in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.ring img { width: 106%; height: 106%; margin: -3% 0 0 -3%; display: block; }
+
+/* Passos */
+.steps { margin-top: 1.8rem; }
+.step {
+  -webkit-box-flex: 1; -webkit-flex: 1; flex: 1;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.1rem;
+  padding: 1.1rem 1.2rem;
+  margin-right: 1rem;
+}
+.step .n {
+  width: 2rem; height: 2rem; line-height: 2rem; text-align: center;
+  border-radius: 0.6rem; font-weight: 800; font-size: 1rem;
+  background: linear-gradient(135deg, #7b1ff0, #c456ff);
+}
+.step h3 { font-size: 1.05rem; font-weight: 800; margin-top: 0.8rem; }
+.step p { font-size: 0.85rem; color: #b9a7d4; line-height: 1.45; margin-top: 0.35rem; }
+.help {
+  width: 17rem; -webkit-flex-shrink: 0; flex-shrink: 0;
+  background: rgba(150, 40, 255, 0.1);
+  border: 1px solid rgba(182, 92, 255, 0.35);
+  border-radius: 1.1rem;
+  padding: 1rem 1.1rem;
+}
+.help { text-decoration: none; color: #fff; outline: none; }
+.help:focus { border-color: #ffffff; }
+.phone-only { display: none; }
+.help img { width: 5.6rem; height: 5.6rem; border-radius: 0.5rem; margin-right: 1rem; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.help h3 { font-size: 1rem; font-weight: 800; }
+.help p { font-size: 0.8rem; color: #c9b8e2; line-height: 1.4; margin-top: 0.3rem; }
+
+.foot { margin-top: 1.2rem; text-align: center; font-size: 0.8rem; color: #7f6c9b; letter-spacing: 0.03rem; }
+.foot span { margin: 0 0.6rem; color: #4b3a63; }
+
+/* TV: centraliza na altura */
+@media (min-aspect-ratio: 4/3) and (min-width: 701px) {
+  .page { min-height: 100vh; padding: 0;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+}
+
+/* Celular: empilha tudo */
+@media (max-width: 700px) {
+  .page { padding-top: 1.2rem; }
+  .support { display: none; }
+  .hero { -webkit-box-orient: vertical; -webkit-flex-direction: column-reverse; flex-direction: column-reverse; margin-top: 1.5rem; }
+  .hero-text { padding-right: 0; text-align: center; }
+  .hero-art { width: 100%; margin-bottom: 1.5rem; }
+  .ring { width: 12rem; height: 12rem; padding: 0.6rem; }
+  h1 { font-size: 2.1rem; }
+  .lead { margin-left: auto; margin-right: auto; }
+  .btn-main { width: 100%; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+  .code-box { margin: 1rem 0 0 0; }
+  .devices { -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+  .device { margin: 0 0.7rem 0.5rem; }
+  .steps { -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; }
+  .step { margin: 0 0 0.8rem 0; }
+  .help { width: 100%; }
+  .help img, .tv-only { display: none; }
+  .phone-only { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="bar flex center-y between">
+    <div class="brand flex center-y">
+      <img src="mark.jpg" alt="">
+      <span>Trio <b>Play</b></span>
+    </div>
+    <div class="support"><span class="dot"></span>Suporte no WhatsApp: <b>(77) 9957-8541</b></div>
+  </div>
+
+  <div class="hero flex center-y">
+    <div class="hero-text">
+      <span class="pill">APLICATIVO OFICIAL</span>
+      <h1>Instale o <em>Trio Play</em><br>na sua TV em minutos</h1>
+      <p class="lead">Sua TV Box não acha o app na Play Store? Sem problema: baixe direto por aqui e comece a assistir.</p>
+
+      <div class="actions">
+        <a id="baixar" class="btn btn-main" href="TrioPlay.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span><span class="t1">BAIXAR O APP</span><span class="t2">Android · APK · versão [versão] · [tamanho]</span></span>
+        </a>
+        <div class="code-box">
+          <div class="k">CÓDIGO DOWNLOADER</div>
+          <div class="v">[código]</div>
+        </div>
+      </div>
+
+      <div class="devices flex center-y">
+        <span class="device flex center-y">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c98bff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 13h.01M11 13h6"/></svg>TV Box
+        </span>
+        <span class="device flex center-y">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c98bff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Android TV
+        </span>
+        <span class="device flex center-y">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c98bff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>Celular Android
+        </span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="ring"><div class="ring-in"><img src="logo.jpg" alt="Trio Play"></div></div>
+    </div>
+  </div>
+
+  <div class="steps flex">
+    <div class="step">
+      <div class="n">1</div>
+      <h3>Baixe o app</h3>
+      <p>Selecione <b>Baixar o app</b> e aguarde o download terminar.</p>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h3>Libere a instalação</h3>
+      <p>Se aparecer um aviso, vá em <b>Configurações</b> e ative <b>Fontes desconhecidas</b>.</p>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <h3>Instale e entre</h3>
+      <p>Abra o arquivo, toque em <b>Instalar</b> e entre com os dados do WhatsApp.</p>
+    </div>
+    <a class="help flex center-y" href="https://wa.me/557799578541?text=Oi%2C%20preciso%20de%20ajuda%20para%20instalar%20o%20app%20Trio%20Play">
+      <img src="qr.svg" alt="QR code do WhatsApp">
+      <div>
+        <h3>Precisa de ajuda?</h3>
+        <p class="tv-only">Aponte a câmera do celular e fale com a gente no WhatsApp.</p>
+        <p class="phone-only">Toque aqui e fale com a gente no WhatsApp.</p>
+      </div>
+    </a>
+  </div>
+
+  <p class="foot">Teste antes de pagar<span>•</span>Sem fidelidade<span>•</span>Ativação em minutos</p>
+</div>
+
+<script>
+// Foco inicial no botao de baixar, para o controle remoto ja comecar nele.
+window.onload = function () {
+  var b = document.getElementById('baixar');
+  if (b && b.focus) { b.focus(); }
+};
+</script>
+</body>
+</html>
