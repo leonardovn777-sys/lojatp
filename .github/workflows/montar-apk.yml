@@ -1,0 +1,29 @@
+name: Montar APK
+on:
+  push:
+    paths:
+      - 'apk.part*'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: montar-apk
+  cancel-in-progress: false
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Juntar partes do APK
+        run: |
+          n=$(ls apk.part* 2>/dev/null | wc -l)
+          echo "Partes encontradas: $n"
+          if [ "$n" -ne 16 ]; then echo "Ainda faltam partes"; exit 0; fi
+          cat apk.part* > Trio_play.apk
+          echo "92085ea92594e21e6e2dc90e317be9fd0d2bed7056247f734786621ea807d4f3  Trio_play.apk" | sha256sum -c -
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q apk.part*
+          git add Trio_play.apk
+          git commit -m "APK Trio Play montado"
+          git push
